@@ -11,4 +11,4 @@ Dabei ist der ELK-Stack nicht nur als eine zentralisierte Logging-Lösung zu ver
 Der eigentliche Verwendungszweck ist vielmehr eine ansprechende Visualisierung von Daten aus verschiedenen Datenquellen in Echtzeit.
 Im Microservices-Umfeld hat sich der ELK-Stack jedoch zum Quasi-Standard fürs Logging entwickelt und ist mittlerweile eines der meist eingesetzten Produkte.
 
-[Zur Übersicht der einzelnen Komponenten](uebersicht-der-einzelnen-komponenten)
+[Zur Übersicht der einzelnen Komponenten](Übersicht-der-einzelnen-Komponenten)
