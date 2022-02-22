@@ -11,9 +11,7 @@ Im Folgenden beschäftigen wir uns grob mit dem Thema **Structured Logging** und
 
 - [Beispiele aus der Anwendung](#Logging-Beispiele-aus-der-Anwendung)
   - [Start der Anwendung](#Start-der-Anwendung)
-  - [Annäherung über einen spezifischen Ereignistypen](#Annäherung-über-einen-spezifischen-Ereignistypen)
-  - [Handhabung von Integration Events](#Verarbeitung-von-Integration-Events)
-  - [Verfolgung eines Integration Events über Servicegrenzen](#Verfolgung-eines-Integration-Events-über-Servicegrenzen)
+  - [Einschränkung auf einen spezifischen Ereignistypen](#Einschränkung-auf-einen-spezifischen-Ereignistypen)
   - [Betrachtung der Details eines Logeintrags](#Betrachtung-der-Details-eines-Logeintrags)
 - [Konfiguration zur Laufzeit](#Konfiguration-zur-Laufzeit)
 - [Verwendung von Structured Logging](#Verwendung-von-strukturiertem-Logging)
