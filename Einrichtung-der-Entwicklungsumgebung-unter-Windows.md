@@ -64,3 +64,8 @@ Danach kann die gesamte Projektmappe gebaut werden und einfach über Betätigung
 
 Schlussendlich sollte aufgrund der hinterlegten Konfiguration der im System definierte Standardbrowser gestartet werden und die Hauptseite der MVC-Anwendung **Store.ECommerce** geöffnet werden.
 
+## Optional - Verwendung von Visual Studio Code
+
+Nach der Installation von <a href='https://code.visualstudio.com/'>Visual Studio Code</a> kann eine einzelne Datei bearbeitet oder aber auch der gesamte Projektmappenorderner geöffnet werden.
+
+Es wird zudem empfohlen die Erweiterungen **C# for Visual Studio Code** und **Docker** zu installieren.
