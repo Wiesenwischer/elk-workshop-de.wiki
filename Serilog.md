@@ -1,20 +1,20 @@
 Logging ist ein Schlüsselelement in der Systemüberwachung, insbesondere wenn es um die Diagnose von Fehlern geht. Deswegen ist es auch ein wichtiger Bestandteil des Workshops. Ein gutes Logging gibt einen tieferen Einblick in die innere Arbeitsweise eines Systems, was ohne ein entsprechendes Logging schwer zu verstehen wäre.
 
 Wir schauen uns ein paar Beispiele für das Logging direkt in unserer Anwendung an. Hierüber bekommen wir einen besseren Überblick über die Funktionsweise der Anwendung, den wir nur durch die Benutzung der Anwendung nicht bekommen würden.
-Dazu starten wir mit einer kurze Einführung in unser zentralisiertes und strukturiertes Logging System, insbesondere dem Einsatz von [Serilog](https://serilog.net/) zum Schreiben von Log-Einträgen und das Auswerten und Betrachten dieser mit [Kibana](https://www.elastic.co/de/kibana/).
+Dazu starten wir mit einer kurzen Einführung in unser zentralisiertes und strukturiertes Logging System, insbesondere dem Einsatz von [Serilog](https://serilog.net/) zum Schreiben von Log-Einträgen und das Auswerten und Betrachten dieser mit [Kibana](https://www.elastic.co/de/kibana/).
 
 Serilog ist ein [Open Source Project auf GitHub](https://github.com/serilog/serilog) und hervorragend geeignet für die Verwendung von strukturierten Logging.
 
-Im Folgenden beschäftigen wir uns grob mit dem Thema **Structured Logging** und wir gehen auf einige wichtige Tipps und Tricks bei der Verwendung mit C# ein. Zudem beschäftigen wir uns mit dem Setup und die Konfiguration.
+Im Folgenden beschäftigen wir uns grob mit dem Thema **Structured Logging** und wir gehen auf einige wichtige Tipps und Tricks bei der Verwendung mit C# ein. Zudem beschäftigen wir uns mit dem Setup und der Konfiguration.
 
 > **INHALT**
 
 - [Beispiele aus der Anwendung](#Logging-Beispiele-aus-der-Anwendung)
   - [Start der Anwendung](#Start-der-Anwendung)
-  - [Einschränkung auf einen spezifischen Ereignistypen](#Einschränkung-auf-einen-spezifischen-Ereignistypen)
+  - [Einschränkung auf einen spezifischen Ereignistyp](#Einschränkung-auf-einen-spezifischen-Ereignistyp)
   - [Betrachtung der Details eines Logeintrags](#Betrachtung-der-Details-eines-Logeintrags)
 - [Konfiguration zur Laufzeit](#Konfiguration-zur-Laufzeit)
-- [Verwendung von Structured Logging](#Verwendung-von-strukturiertem-Logging)
+- [Verwendung von strukturiertem Logging](#Verwendung-von-strukturiertem-Logging)
   - [Zugriff auf den Logger](#Zugriff-auf-den-Logger)
   - [Schreiben von Log-Einträgen](#Schreiben-von-Log-Einträgen)
   - [Logging-Kontexte und Correlation Ids](#Logging-Kontexte-und-Correlation-Ids)
@@ -38,7 +38,7 @@ Ein Filter über den `ApplicationContext` zeigt alle Einträge zur entsprechende
 
 Das "Log-Level" der Einträge, wie z.B. `Debug`, `Information`, `Warning`, kann wie im [Abschnitt: Setup und Konfiguration](#Setup-und-Konfiguration) beschrieben konfiguriert werden.
 
-### Einschränkung auf einen spezifischen Ereignistypen
+### Einschränkung auf einen spezifischen Ereignistyp
 
 Die Fokussierung kann auch auf einen speziellen Ereignistypen (MessageTemplate) gelegt werden (hier für einen einzelnen `ApplicationContext`):
 
@@ -50,7 +50,7 @@ Oder alle Einträge für einen Ereignistypen über alle Anwendungen:
 
 ### Betrachtung der Details eines Logeintrags
 
-Wenn man keine Felder für die Anzeige auswählt, werden die Log-Einträge komprimiert mit ihren Eigenscfaten dargestellt:
+Wenn man keine Felder für die Anzeige auswählt, werden die Log-Einträge komprimiert mit ihren Eigenschaften dargestellt:
 
 ![](images/Kibana/logging-details.PNG)
 
@@ -91,13 +91,13 @@ Diese Konfiguration legt fest, das alle Ereignisse vom Level "Trace" oder höher
 
 Widmen wir uns jetzt den Quellcode relevanten Aspekten des Loggings und beginnen mit den grundlegenden Konzepten des **structured logging** die uns die erwähnten Beispiele erst ermöglichen.
 
-Im Gegensatz zum konventionellem Logging, wo jeder Eintrag nur durch einen einfacher Text repräsentiert wird, kann man **structured logging** als ein Stream von Schlüsselwerten (key-value pairs) für jeden protokollierte Ereignis ansehen.
+Im Gegensatz zum konventionellem Logging, wo jeder Eintrag nur durch einen einfachen Text repräsentiert wird, kann man **structured logging** als ein Stream von Schlüsselwerten (key-value pairs) für jedes protokollierte Ereignis ansehen.
 
-Diese Schlüsselpaare bilden die Grundlage, die es uns ermöglicht, die vorhanden Einträge wie gezeigt entsporechend abzurufen und zu filtern.
+Diese Schlüsselwertpaare bilden die Grundlage, die es uns ermöglicht, die vorhanden Einträge wie gezeigt entsprechend abzurufen und zu filtern.
 
 ### Zugriff auf den Logger
 
-Die Infrastruktur für Loggings aus dem .NET Framework unterstützt das struturiete Logging bei Verwendung einer `LoggerFactory`, wie z.B. **Serilog**, die selbst das strukturierte Logging unterstützen.
+Die Infrastruktur für Loggings aus dem .NET Framework unterstützt das strukturierte Logging bei Verwendung einer `LoggerFactory`, wie z.B. **Serilog**, die selbst das strukturierte Logging unterstützen.
 Der einfachste Weg dazu ist mittels Dependency Injection (DI) eine Abhängigkeit vom Typ `ILogger<T>` im Klassenkontruktor wie im folgendem Beispiel zu definieren:
 
 ```cs
@@ -126,7 +126,7 @@ Der oben gezeigte Code arbeitet ähnlich wie die Methode `string.format()`, abge
 
 1. Der erste Parameter definiert den **Eventtypen** oder auch **Template** welches über seine Eigenschaften abgefragt werden kann.
 
-2. Jeder Name in geschweiften Klammern innerhalb eines **Template** definiert eine **Eigenschaft** desser Wert von einem Parameterangabe nach dem Template entnommen wird, ähnlich wie bei `string.Format()`.
+2. Jeder Name in geschweiften Klammern innerhalb eines **Template** definiert eine **Eigenschaft** dessen Wert von einer Parameterangabe nach dem Template entnommen wird, ähnlich wie bei `string.Format()`.
 
 3. Wenn ein Eigenschaftsname mit einem `@` beginnt wird der gesamte Objektgraph als Wert im Log gespeichert.
 
@@ -134,9 +134,9 @@ Der oben gezeigte Code arbeitet ähnlich wie die Methode `string.format()`, abge
 
 Ein Logging-Kontext erlaubt uns einen Bereich zu definieren innerhalb dessen alle dazugehörigen Ereignisse erfasst werden können. Hierüber und über so genannte Correlation Ids lassen sich eine Sammlung von Events verfolgen, auch über den Kontext einer Anwendung hinaus.
 
-Correlation Ids dienen dazu eine Verknüpfung zwischen zwei oder mehreren Ereignissen zu erstellen und sind eine Möglichkeit Ereignisse zwischen mehreren Kontexten oder Anwendungen zu verknüpfen. Je nach Umfang kann es jedoch recht mühselig werden, die hierüber verknüpften Links zu verfolgen. Eine einfachere undeine bessere Möglichkeit kann dann die Gruppierung der Einträge über die erwähnten Kontexte sein, die Geschäftskonzepten oder Entitäten wiederspiegeln. Über einen solchen Kontext wie z.B. **OrderContext** können alle Einträge dann einfach identifiziert werden. Dies ist auch über Anwendungsgrenzen und sogar unter Verwendung verschiedener Technologien möglich.
+Correlation Ids dienen dazu eine Verknüpfung zwischen zwei oder mehreren Ereignissen zu erstellen und sind eine Möglichkeit Ereignisse zwischen mehreren Kontexten oder Anwendungen zu verknüpfen. Je nach Umfang kann es jedoch recht mühselig werden, die hierüber verknüpften Links zu verfolgen. Eine einfachere und eine bessere Möglichkeit kann dann die Gruppierung der Einträge über die erwähnten Kontexte sein, die Geschäftskonzepte oder Entitäten wiederspiegeln. Über einen solchen Kontext wie z.B. **OrderContext** können alle Einträge dann einfach identifiziert werden. Dies ist auch über Anwendungsgrenzen und sogar unter Verwendung verschiedener Technologien möglich.
 
-Die folgenden Eigenschaften für solche Kontexte werden in der Beispielanwendung verwendet::
+Die folgenden Eigenschaften für solche Kontexte werden in der Beispielanwendung verwendet:
 
 - **ApplicationContext** wird bei Programmstart definiert und allen Ereignissen wird der entsprechende `ApplicationContext` hinzugefügt.
 
@@ -150,7 +150,7 @@ Beim Einsatz von strukturiertem Logging sollten folgende wenige und einfache Reg
 
 1. KEINE Verwendung von String Interpolation mit Variablen im Template.
 
-   Die Verwendung der String Interpolation führt dazu, dass das Template seine Bedeutung verliert und darin resultiert das der Eintrag seine Schlüsselwerte verliert und somit wie beim konventiuellen Logging zu einem einfachen Text verkommt.
+   Die Verwendung der String Interpolation führt dazu, dass das Template seine Bedeutung verliert und daraus resultiert dass der Eintrag seine Schlüsselwerte verliert und somit wie beim konventiuellen Logging zu einem einfachen Text verkommt.
 
 2. Das Loggen von Ausnahmen sollte mit den entsprechenden überladenen Methoden erfolgen. Dies zeigen die folgenden Code-Zeilen:
 
@@ -176,7 +176,7 @@ Beim Einsatz von strukturiertem Logging sollten folgende wenige und einfache Reg
 
 ### Serilog
 
-Das Setup für das Logging in unserer Lösung weicht etwas von den gewöhnlichen Beispielen in ASP.NET Core ab und orientiert sich an <https://github.com/serilog/serilog-aspnetcore>. Der Grund hierfür ist, dass wir den Zugriff auf eine Logger-Instanz so früh wie möglich beim Anwedunungsstart erhalten.
+Das Setup für das Logging in unserer Lösung weicht etwas von den gewöhnlichen Beispielen in ASP.NET Core ab und orientiert sich an <https://github.com/serilog/serilog-aspnetcore>. Der Grund hierfür ist, dass wir den Zugriff auf eine Logger-Instanz so früh wie möglich beim Anwendnungsstart erhalten.
 
 Folgende Pakete werden typischerweise für die Verwenung von Serilog in Anwendungen eingesetzt:
 
@@ -232,7 +232,7 @@ Der vorherige JSON Auzug zeigt wie das MinimumLevel für Log-Einträge, entsprec
 
 ### Kibana
 
-Kibana wurde als weiterer Container über `docker-compose` hinzugefügt:
+Wir verwenden Kibana als weiterern Container über folgende `docker-compose` Konfiguration:
 
 ```yml
 # In docker-compose.yml

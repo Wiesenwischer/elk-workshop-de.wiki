@@ -31,12 +31,12 @@ services.AddHealthChecks()
 
 Der o.a. Code fügt der Anwendung vier Checks hinzu: Der erste mit dem Namen "self" liefert immer OK zurück, die anderen drei Checks überprüfen die jeweiligen abhängigen Dienste. Als nächsten Schritt müssen die Endpunkte (`/liveness` and `/hc`) bekanntgegeben werden. Dabei ist zu bedenken, dass der Endpunkt `/liveness` immer den Wert HTTP 200 zurückgeben muss. Das Erreichen der so genannten liveness probe bedeutet das der Dienst (hier die Webseite) verfügbar (healthy) ist (auch wenn eventuell abhängigige Dienste das nicht sind).
 
-Die Message-Queue wird dabei indirekt über für NServiceBus konfigurierten Transport (RabbitMQ) verwendet. Es werden jedoch der Status von RabbitMQ sowie NServiceBus getrennt überwacht.
+Die Message-Queue wird dabei indirekt über den für NServiceBus konfigurierten Transport (RabbitMQ) verwendet. Es werden jedoch der Status von RabbitMQ sowie NServiceBus getrennt überwacht.
 Das hat den folgenden Grund:
 - Die Überwachung von RabbitMQ ermöglicht uns den aktuellken Zustand der RabbitMQ-Infrastruktur zu überwachen
-- NServiceBus verwendet RabbitMQ als Transport, und versucht bei einem Verbindungsabbruch, die Verbindung zu RabbitMQ wiederherzustellen. Sollte dies über einen konfigurierten Zeitraum nicht möglich sein, setzt ein so genannter Circuit Breaker ein undt die Versuch für eine Wiederhestellung wird abgebrochen. Dies stellt sicher, dass unser Endpunkt im Falle eines langwierigen Ausfall der Infrastruktur das System nicht unnötig belastet was gerade beim Einsatz vieler Endpunkte starke negative Auswirkungen auf die Leistung des Systems haben könnte.
+- NServiceBus verwendet RabbitMQ als Transport, und versucht bei einem Verbindungsabbruch, die Verbindung zu RabbitMQ wiederherzustellen. Sollte dies über einen konfigurierten Zeitraum nicht möglich sein, setzt ein so genannter Circuit Breaker ein und der Versuch für eine Wiederhestellung wird abgebrochen. Dies stellt sicher, dass unser Endpunkt im Falle eines langwierigen Ausfall der Infrastruktur das System nicht unnötig belastet, was gerade beim Einsatz vieler Endpunkte starke negative Auswirkungen auf die Leistung des Systems haben könnte.
 
-Durch die getrennte Überwachung ist jetzt vorteilhaft, da so erkannt werden kann, dass die RabbitMQ-Infrastruktur vielleicht wieder erreichbar ist, die Verarbeitung von Nachrichten jedoch niocht stattfindet, da der ServiceBus keine aktive Verbindung zu RabbitMQ mehr hat.
+Durch die getrennte Überwachung ist jetzt vorteilhaft, dass so erkannt werden kann, dass die RabbitMQ-Infrastruktur vielleicht wieder erreichbar ist, die Verarbeitung von Nachrichten jedoch nicht stattfindet, da der ServiceBus keine aktive Verbindung zu RabbitMQ mehr hat.
 
 ```cs
 app.UseHealthChecks("/liveness", new HealthCheckOptions
