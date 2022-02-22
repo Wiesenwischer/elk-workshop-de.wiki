@@ -7,7 +7,9 @@
 - ELK
   - [Was ist der ELK-Stack?](was-ist-elk)
   - [Übersicht der einzelnen Komponenten](Übersicht-der-einzelnen-komponenten)
-
+- [Systemvoraussetzungen](Systemvoraussetzungen)
+- Einrichtung der Entwicklungsumgebung
+  - [Windows](Einrichtung-der-Entwicklungsumgebung-unter-Windows)
 
 ### Anleitung
 
