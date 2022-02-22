@@ -7,10 +7,10 @@ Für die Überwachung der Zustände unserer Microservices verwenden wir so genan
 Neben der Theorie schauen wir uns das Ganze in der Praxis - anhand einer Beispielanwendung - an.
 
 Die Beispielanwendung für diesen Workshop basiert auf dem [On-Premises Showcase](https://docs.particular.net/samples/showcase/on-premise) von Particular.
-Dies bietet sich an, da ein Beispiel mit mehreren Microservices die Thematik besser veranschaulicht und mit `NServiceBus` eine produktionsrteife Infrastruktur für die Kommunikation zur Verfügung steht.
+Dies bietet sich an, da ein Beispiel mit mehreren Microservices die Thematik besser veranschaulicht und mit `NServiceBus` eine produktionsreife Infrastruktur für die Kommunikation zur Verfügung steht.
 Für den Workshop wurde die Anwendung wie folgt modifiziert:
   - Support für Docker
-  - Verwenduing von RabbitMQ als Nachrichtentransport
+  - Verwendung von RabbitMQ als Nachrichtentransport
   - Strukturiertes Logging mit Serilog
 
 Eine nähere Beschreibung der Originalanwendung ist zu finden unter: 
