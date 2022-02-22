@@ -34,7 +34,7 @@ Im Folgenden schauen wir uns ein paar Beispiele an, wie wir entsprechende Log-Ei
 
 Betrachten der Log-Nachrichten zum Start einer Anwendung:
 
-![](images/Kibana/ApplicationContext-logging.png)
+![](images/Kibana/ApplicationContext-logging.PNG)
 
 Ein Filter über den `ApplicationContext` zeigt alle Einträge zur entsprechenden Anwendung.
 
@@ -44,25 +44,25 @@ Das "Log-Level" der Einträge, wie z.B. `Debug`, `Information`, `Warning`, kann 
 
 Die Fokussierung kann auch auf einen speziellen Ereignistypen (MessageTemplate) gelegt werden (hier für einen einzelnen `ApplicationContext`):
 
-![](images/Kibana/MessageTemplate-ApplicationContext-logging.png)
+![](images/Kibana/MessageTemplate-ApplicationContext-logging.PNG)
 
 Oder alle Einträge für einen Ereignistypen über alle Anwendungen:
 
-![](images/Kibana/MessageTemplate-logging.png)
+![](images/Kibana/MessageTemplate-logging.PNG)
 
 ### Betrachtung der Details eines Logeintrags
 
 Wenn man keine Felder für die Anzeige auswählt, werden die Log-Einträge komprimiert mit ihren Eigenscfaten dargestellt:
 
-![](images/Kibana/logging-details.png)
+![](images/Kibana/logging-details.PNG)
 
 Zu jedem Eintrag können auch die Details in einer Art Tabellenansicht mit allen Eigenschaften angezeigt werden:
 
-![](images/Kibana/logging-details-table.png)
+![](images/Kibana/logging-details-table.PNG)
 
 Oder aber auch als Rohansicht in JSON:
 
-![](images/Kibana/logging-details-json.png)
+![](images/Kibana/logging-details-json.PNG)
 
 ## Konfiguration zur Laufzeit
 
