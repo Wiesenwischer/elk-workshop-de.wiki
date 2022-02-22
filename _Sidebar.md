@@ -13,4 +13,4 @@
 
 - Protokollierung (Logging) und Überwachung (Monitoring) 
   - [Serilog](Serilog)
-  - [Verwendung von Zustandsmeldungen (HealthChecks)]Verwendung
+  - [Verwendung von Zustandsmeldungen (HealthChecks)](Verwendung-von-Zustandsmeldungen)
