@@ -3,9 +3,9 @@
 Nach der Installation von **Docker Desktop für Windows** sind die Vorraussetzungen erfüllt um die Beispielanwendung über die Kommandozeile zu starten.
 Dafür sind folgende Schritte nötig:
 
-### 1. Erstellen eines Verzeichnissen für das Repository
+### 1. Erstellen eines Verzeichnisses für das Repository
 
-Erstelle ein Verzeichnis im Dateisystem an gewünschter Stelle. Ein Verzechnis wie z.B. C:\Users\<username>\source` wäre denkbar.
+Erstelle ein Verzeichnis im Dateisystem an gewünschter Stelle. Ein Verzeichnis wie z.B. `C:\Users\<username>\source` wäre denkbar.
 
 ### 2. Klonen des Repositories [elk-workshop-de](https://github.com/Wiesenwischer/elk-workshop-de.git) auf GitHub 
 
@@ -26,7 +26,7 @@ docker-compose build
 docker-compose up -d
 ```
 
-Nachdem alle Container gestarten wurden kann unter der Adresse <http://host.docker.internal:5602/> oder <http://localhost:5602/> der Status der Container und Dienste abgefragt werden.
+Nachdem alle Container gestartet wurden kann unter der Adresse <http://host.docker.internal:5602/> oder <http://localhost:5602/> der Status der Container und Dienste abgefragt werden.
 
 ## Ausprobieren der Anwendung
 
@@ -34,7 +34,7 @@ Wenn alle Container/Dienste bereit sind kann jetzt mit dem [Ausprobieren der Anw
 
 ## Optional - Verwendung von Visual Studio
 
-Wenn der Code analisiertund die Anwendung mit angefügter Debugger getestet werden soll ist eine Installation von Visual Studio notwendig.
+Wenn der Code analisiert und die Anwendung mit angefügtem Debugger getestet werden soll ist eine Installation von Visual Studio notwendig.
 Es sollte mind. **Visual Studio 2022** oder höher installiert sein. Die aktuellste Version kann unter <https://visualstudio.microsoft.com/vs/> heruntergeladen werden.
 
 **Stelle zudem sicher, dass das .NET 4.8 SDK (Verfügbar auf <https://dotnet.microsoft.com/download/dotnet>) installiert ist.**
@@ -44,7 +44,7 @@ Während der Installation wähle die folgenden Workloads aus:
 
 ### Deaktivieren der Docker Hintergrundaufgaben beim Öffnen des Projektes
 
-Visual Studio führt beim Öffnen eines Projektes mit aktivierter Docker-Unterstützung ein paar Aufgaben zur Vorbereitung durch. Um einer Verlangsamung des System zu umgehen können diese Aufgabend eaktiviert werden:
+Visual Studio führt beim Öffnen eines Projektes mit aktivierter Docker-Unterstützung ein paar Aufgaben zur Vorbereitung durch. Um einer Verlangsamung des System zu umgehen können diese Aufgabend deaktiviert werden:
 
 ![](images/requirements/Container-warmup.PNG)
 
@@ -54,13 +54,13 @@ Zum Testen und Arbeiten mit der Beispielanwendung die Projektmappe **NServiceBus
 
 In der Projektmappe ist ein extra Docker-Projekt vorhanden. Dieses ist das Standardprojekt und über die dazu vorhandene Konfiguration werden alle Container im lokalen Docker Host bereitgestellt und gestartet.
 
-### Bauen und starten der Anwendung mit F5 oder Ctrl+F5
+### Bauen und Starten der Anwendung mit F5 oder Ctrl+F5
 
 #### Das Project docker-compose als Standard Startprojekt festlegen
 
-**WICHTIG**: Sollte das **"Projekt docker-compose"** nicht das eingestekllte Standard Startprojekt sein, mittels REchtsklick auf den Knoten "docker-compose" und Auswählen des Kontextmenueintrges "Set as Startup Project" dals Startprojekt festlegen.
+**WICHTIG**: Sollte das **"Projekt docker-compose"** nicht das eingestellte Standard Startprojekt sein, mittels Rechtsklick auf den Knoten "docker-compose" und Auswählen des Kontextmenueintrages "Set as Startup Project" als Startprojekt festlegen.
 
 Danach kann die gesamte Projektmappe gebaut werden und einfach über Betätigung von F5 oder der Bedienschaltfläche "Play", die jetzt die Beschriftung "Docker Compose haben solle", gestartet werden.
 
-Schlussendlich sollte aufgrundder hinterlegten Konfiguration der im System definierte Standardbrowser gestartet werden und die Hauptseite der MVC-Anwendung **Store.ECommerce** geöffnet werden.
+Schlussendlich sollte aufgrund der hinterlegten Konfiguration der im System definierte Standardbrowser gestartet werden und die Hauptseite der MVC-Anwendung **Store.ECommerce** geöffnet werden.
 
