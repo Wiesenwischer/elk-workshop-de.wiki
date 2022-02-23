@@ -2,12 +2,15 @@ In dieser Übung implementieren wir einen eigenen individuellen Health Check und
 
 Den eigenen Health Check erstellen und verwenden wir im `Store.Sales` Projekt. Der Health Check führt dabei einfach nur einen einfachen Ping an den `Store.ECommerce` aus.
 
+Wer die Schritte für die Implementierung nicht selber ausführen will oder seine Implementierung überprüfen möchte kann zu jeder Zeit auch einen Blick in die fertige Implementierung schauen.
+Für Details hiezu siehe [Abrufen des Quellcodes für die Übung](#abrufen-des-quellcodes-f%C3%BCr-die-%C3%BCbung)
+
 > **INHALT**
   - [Implementierung eines Health Checks](#implementierung-eines-health-checks)
 (#Zugriff-auf-den-Logger)
   - [Anwenden des Health Checks](#anwenden-des-health-checks)
   - [Testen des Health Checks](#testen)
-
+  - [Abrufen des Quellcodes für die Übung](#abrufen-des-quellcodes-f%C3%BCr-die-%C3%BCbung)
 
 ## Implementierung eines Health Checks
 
@@ -145,3 +148,11 @@ public void ConfigureServices(IServiceCollection services)
 Wir können jetzt unsere Anwendung neu bauen und unseren Health Check testen.
 Dazu verwenden wir entweder Visual Studio und Bauen und Starten die Anwendubng mittels F5 oder alternativ über die Console.
 
+## Abrufen des Quellcodes für die Übung
+
+Der fertige Quellcode für diese Übung ist in dem Repository auf einem eigenen Brach `lesson1-after` ebenfalls vorhanden. 
+Um auf diesen zu wechseln einfach den u.a. Befehl auf der Konsole eingeben:
+
+```
+git checkout lession1-after 
+```
