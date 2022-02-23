@@ -17,3 +17,7 @@
 - Protokollierung (Logging) und Überwachung (Monitoring) 
   - [Serilog](Serilog)
   - [Verwendung von Zustandsmeldungen (HealthChecks)](Verwendung-von-Zustandsmeldungen)
+
+### Übungen
+
+- [Übung 1: Erstellen eines eigenen Health Checks](LESSON01-Erstellen-eines-eigenen-Health-Checks)
