@@ -30,7 +30,7 @@ Nachdem alle Container gestartet wurden kann unter der Adresse <http://host.dock
 
 ## Ausprobieren der Anwendung
 
-Wenn alle Container/Dienste bereit sind kann jetzt mit dem [Ausprobieren der Anwendung](Ausprobieren-der-Anwendung) gestartet werden oder aber optional Visual Studio eingerichtet werden.
+Wenn alle Container/Dienste bereit sind kann jetzt mit dem [Ausprobieren der Anwendung](Einführung-in-die-Beispielanwendung) gestartet werden oder aber optional Visual Studio eingerichtet werden.
 
 ## Optional - Verwendung von Visual Studio
 
