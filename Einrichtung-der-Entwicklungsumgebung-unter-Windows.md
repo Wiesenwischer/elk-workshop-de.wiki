@@ -66,6 +66,6 @@ Schlussendlich sollte aufgrund der hinterlegten Konfiguration der im System defi
 
 ## Optional - Verwendung von Visual Studio Code
 
-Nach der Installation von <a href='https://code.visualstudio.com/'>Visual Studio Code</a> kann eine einzelne Datei bearbeitet oder aber auch der gesamte Projektmappenorderner geöffnet werden.
+Nach der Installation von <a href='https://code.visualstudio.com/'>Visual Studio Code</a> kann eine einzelne Datei bearbeitet oder aber auch der gesamte Projektmappenordner geöffnet werden.
 
 Es wird zudem empfohlen die Erweiterungen **C# for Visual Studio Code** und **Docker** zu installieren.
