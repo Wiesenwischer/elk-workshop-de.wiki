@@ -6,7 +6,7 @@ Für die Überwachung der Zustände unserer Microservices verwenden wir so genan
 
 Neben der Theorie schauen wir uns das Ganze in der Praxis - anhand einer Beispielanwendung - an.
 
-Die Beispielanwendung für diesen Workshop basiert auf dem [On-Premises Showcase](https://docs.particular.net/samples/showcase/on-premise) von Particular.
+Die Beispielanwendung für diesen Workshop basiert auf dem [On-Premises Showcase](https://docs.particular.net/samples/showcase/on-premises) von Particular.
 Dies bietet sich an, da ein Beispiel mit mehreren Microservices die Thematik besser veranschaulicht und mit `NServiceBus` eine produktionsreife Infrastruktur für die Kommunikation zur Verfügung steht.
 Für den Workshop wurde die Anwendung wie folgt modifiziert:
   - Support für Docker
