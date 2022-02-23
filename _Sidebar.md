@@ -21,3 +21,4 @@
 ### Übungen
 
 - [Übung 1: Erstellen eines eigenen Health Checks](LESSON01-Erstellen-eines-eigenen-Health-Checks)
+- [Übung 2: Hinzufügen von Webhooks](LESSON02-Hinzufügen-von-Webhooks)
