@@ -79,7 +79,7 @@ Dazu führen wir die folgenden Schritte durch:
     ```
 
     Bei einem Fehler oder wenn der Ping nicht erfolgreich war wird `Unhealthy` zurückgegeben.
-    Ist der Ping erfolgreich und wir erhalten eine Antwort innerhalb von 100ms dann ist der Health Check erfolgrecich und liefert `Healthy` zurück.
+    Ist der Ping erfolgreich und wir erhalten eine Antwort innerhalb von 100ms dann ist der Health Check erfolgreich und liefert `Healthy` zurück.
     In dem Fall das die Antwort länger als 100ms auf sich warten lässt wird `Degraded` zurückgegeben, da der Ping ja erfolgreich war, aber aufgrund des langen Roundtrips zumindest als eine Beeinträchtigung gewertet wird.
 
 
