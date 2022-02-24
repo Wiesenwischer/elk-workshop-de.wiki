@@ -2,10 +2,10 @@ In dieser Übung erweitern wir den Health-Monitor um einen Webhook.
 
 Mit Webhooks lassen sich schnell und relativ einfach Integrationen mit Drittsystemen realisieren.
 
-Wir binden zu Übungszwecken dazu Discord an unsere Zustandmeldungen an. Dazu senden wir bei Änderungen eines Zustands eine Meldung an Discord. So werden wir automatisch bei einem Fehler in einem definierten Channel darüber informiert das ein Service gerade nicht verfügbar ist bzw. wieder in einem Healthy-Status überging.
+Wir binden zu Übungszwecken dazu Discord an unsere Zustandsmeldungen an. Dazu senden wir bei Änderungen eines Zustands eine Meldung an Discord. So werden wir automatisch bei einem Fehler in einem definierten Channel darüber informiert das ein Service gerade nicht verfügbar ist bzw. wieder in einem Healthy-Status überging.
 
-Wer die Schritte für die Implementierung nicht selber ausführen will oder seine Implementierung überprüfen möchte kann zu jeder Zeit auch einen Blick in die fertige Implementierung schauen.
-Für Details hiezu siehe [Abrufen des Quellcodes für die Übung](#abrufen-des-quellcodes-f%C3%BCr-die-%C3%BCbung)
+Wer die Schritte für die Implementierung nicht selber ausführen will oder seine Implementierung überprüfen möchte kann zu jeder Zeit auch einen Blick in die fertige Implementierung werfen.
+Für Details hierzu siehe [Abrufen des Quellcodes für die Übung](#abrufen-des-quellcodes-f%C3%BCr-die-%C3%BCbung)
 
 > **INHALT**
   - [Voraussetzungen](#voraussetzungen)
@@ -32,7 +32,7 @@ Wer noch nicht über einen Discord-Server verfügt, kann sich einen für diese �
 
     ---
 
-2. Danach rufen die die Einstellungen für die Kanal aus. Dazu wählen wir das Zahnrad neben dem neu erstellenten Kanal aus.
+2. Danach rufen die die Einstellungen für den Kanal aus. Dazu wählen wir das Zahnrad neben dem neu erstellten Kanal aus.
 ![](images/Discord/Textkanal.png)
 
 3. Auf dem Reiter `Integrationen` finden wir die Schaltfläche um einen Webhook für den Kanal zu erstellen
@@ -43,7 +43,7 @@ Für die Übung reicht es erstmal einen Namen zu vergeben. In dem u.a. Beispiel 
 ![](images/Discord/Webhook-erstellen.png)
 
     ---
-    **Anmerkung** Der Name und Avatar wird nacher in den gesendeten Nachrichten für die Anzeige verwendet und kann jederzeit noch nachträglich geändert werden.
+    **Anmerkung** Der Name und Avatar wird nacher in den gesendeten Nachrichten für die Anzeige verwendet und kann jederzeit nachträglich geändert werden.
 
     ---
 
@@ -68,7 +68,7 @@ Dabei ersetzen wir `<WEBHOOK_URL>` mit der eben in die Zwischenablage kopierten 
 
 ### Definieren des Nachrichteninhalts
 
-Über die o.a. derzeit noch als leere Zeichenfolge angegebenen Parameter `payload` und `resporePayload` definieren wir den Inhalt der Nachricht, die an den Webhook gesendet werden soll.
+Über die o.a. derzeit noch als leere Zeichenfolge angegebenen Parameter `payload` und `restorePayload` definieren wir den Inhalt der Nachricht, die an den Webhook gesendet werden soll.
 
 Der Parameter `payload` bestimmt dabei den Inhalt der Nachricht für den Fehlerfall, und der Parameter `restorePayload` den Inhalt der Nachricht für den Fall der Wiederherstellung.
 
@@ -109,7 +109,7 @@ DiscordMessageTemplate.GetRestorePayload()
 ## Testen des Webhooks
 
 Zum Testen des Webhooks fahren sie einfach einen Container runter. Es sollte nach ca. 10s eine entsprechende Meldung in dem gewähltem Discord-Channel erscheinen.
-Danacch starten sie den Container wieder. Sobald dieser Hochgefahren ist sollte ebenfalls nach kurzer Zeit eine weitere Meldung in Discord erscheinen.
+Dannach starten sie den Container wieder. Sobald dieser Hochgefahren ist sollte ebenfalls nach kurzer Zeit eine weitere Meldung in Discord erscheinen.
 
 ## Abrufen des Quellcodes für die Übung
 
